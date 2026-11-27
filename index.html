@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>آزمون چالشی | مکانیک خودرو</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{height:100%;overflow:hidden;background:#0b0d10;color:#eee;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+#bg{position:fixed;inset:0;z-index:0}#bg svg{width:100%;height:100%;display:block}
+#bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0003 40%,#000a)}
+.s{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;z-index:1;padding:14px;overflow:auto}
+.s.on{display:flex;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:scale(.93) rotate(-1.5deg);filter:blur(5px)}}
+#mt{position:fixed;right:10px;bottom:10px;z-index:20;background:#000a}
+#gear{position:fixed;z-index:9;top:50%;left:50%;margin:-60px;font-size:120px;opacity:0;pointer-events:none;color:#ff9f1c}
+#gear.r{animation:g .6s ease-out}@keyframes g{0%{opacity:.9;transform:rotate(0) scale(.5)}100%{opacity:0;transform:rotate(180deg) scale(2)}}
+.b{position:relative;border:1px solid #fff4;background:linear-gradient(145deg,#fff3,#fff1);backdrop-filter:blur(6px);color:#fff;font:inherit;font-size:1.1rem;font-weight:700;padding:15px 26px;border-radius:16px;cursor:pointer;box-shadow:0 6px 18px #0008,inset 0 1px 0 #fff5,inset 0 -3px 0 #0006;transition:transform .12s;width:min(330px,86vw);text-align:center}
+.b:active{transform:translateY(3px) scale(.98)}.b:focus-visible{outline:3px solid #ff9f1c}
+.b:before,.b:after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#555);box-shadow:inset 0 0 2px #000}
+.b:before{right:10px}.b:after{left:10px}
+.b.o{background:linear-gradient(145deg,#ff9f1caa,#d9480f66);border-color:#ffc16a99}
+.b small{display:block;font-size:.72rem;font-weight:400;opacity:.8;margin-top:3px}
+.dis{opacity:.4;filter:grayscale(1);pointer-events:none}
+.col{display:flex;flex-direction:column;gap:14px;align-items:center}
+h1{font-size:clamp(2.2rem,9vw,3.8rem);background:linear-gradient(#fff,#ffb347 60%,#d9480f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px #000);text-align:center}
+.sub{opacity:.8;letter-spacing:.05em;margin-top:4px;text-align:center}
+.sig{margin-top:auto;text-align:center;padding:14px 0 6px}
+.sig i{display:block;font:normal 600 .7rem Georgia,serif;letter-spacing:.55em;color:#c9a24a;opacity:.85}
+.sig b{display:block;font-size:1.5rem;margin-top:2px;background:linear-gradient(100deg,#8a6a1f 20%,#fff1b8 45%,#c9a24a 55%,#8a6a1f 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite;filter:drop-shadow(0 2px 3px #000)}
+.sig u{display:block;width:150px;height:1px;margin:6px auto;background:linear-gradient(90deg,transparent,#c9a24a,transparent)}
+@keyframes sh{to{background-position:-250% 0}}
+.top{width:100%;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h2{flex:1;text-align:center;font-size:1.4rem;text-shadow:0 2px 6px #000}
+.ib{width:46px;height:46px;border-radius:13px;border:1px solid #fff4;background:#fff2;color:#fff;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(6px)}
+.row{display:flex;gap:12px;margin:14px 0}
+#br{flex:1;width:100%;display:flex;gap:6px;position:relative;min-height:300px}
+.h{flex:1;border-radius:20px;border:1px solid #fff4;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:flex .6s cubic-bezier(.7,0,.2,1),opacity .4s;overflow:hidden;position:relative;font-size:1.25rem;font-weight:800;gap:8px;text-shadow:0 2px 8px #000}
+.ic{width:clamp(110px,42vw,190px);height:auto;filter:drop-shadow(0 0 14px #ff9f1c88)}#br.f .ic,#br.e .ic{width:90px}
+.h em{font-style:normal;font-size:clamp(4rem,18vw,8rem);filter:drop-shadow(0 0 18px #ff9f1c);opacity:.9}
+#hf{background:radial-gradient(circle at 50% 40%,#b4540a99,#1a0f08ee)}#he{background:radial-gradient(circle at 50% 40%,#0a6fb499,#08121aee)}
+#br.f #he,#br.e #hf{flex:0.0001;opacity:0;pointer-events:none;border:0}
+#br.f #hf,#br.e #he{cursor:default}
+#br.f .h,#br.e .h{justify-content:flex-start;padding-top:10px}
+#br.f .h em,#br.e .ic{width:clamp(110px,42vw,190px);height:auto;filter:drop-shadow(0 0 14px #ff9f1c88)}#br.f .ic,#br.e .ic{width:90px}
+.h em{font-size:4rem}
+#mods{display:none;position:absolute;inset:auto 0 0 0;top:110px;flex-direction:column;align-items:center;gap:10px;overflow:auto;padding:4px}
+#br.f #mods,#br.e #mods{display:flex}
+label{display:block;font-size:.9rem;margin:8px 0 3px;opacity:.9}
+input,select{width:100%;padding:11px;border-radius:11px;border:1px solid #fff5;background:#0009;color:#fff;font:inherit}
+.card{width:min(460px,100%);background:#000a;border:1px solid #fff3;border-radius:18px;padding:16px;backdrop-filter:blur(8px)}
+details{margin-top:10px}summary{cursor:pointer;color:#ffb347;font-weight:700}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px}.chk input{width:auto}
+.q{width:100%;max-width:520px;margin:0 auto;direction:ltr;display:flex;flex-direction:column;gap:8px;min-height:100%}
+body.D .q{max-width:1150px}
+.qt{display:flex;align-items:center;justify-content:space-between;background:#fffe;color:#111;border-radius:14px;padding:8px 14px;font-weight:800}
+.qt .bl{color:#1565c0}.qt .rd{color:#d32f2f}.qt b{font-size:1.6rem;margin:0 8px}
+#clk{align-self:center;background:#fff;color:#0277bd;font-weight:800;font-size:1.3rem;padding:4px 18px;border-radius:20px;margin:-2px 0 -14px;z-index:2;box-shadow:0 3px 10px #0006}
+#ar{background:linear-gradient(#e9eef3,#cfd8dc);border-radius:24px;overflow:hidden;height:clamp(150px,26vh,300px);position:relative;border-bottom:8px solid #455a64}
+#ar svg{width:100%;height:100%}#sc{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pa{border:3px solid;border-radius:22px;padding:8px;background:#fffe;display:flex;flex-direction:column;gap:7px}
+.t0{border-color:#64b5f6;color:#1565c0}.t1{border-color:#ef9a9a;color:#c62828}
+.qq{direction:rtl;text-align:center;font-weight:800;font-size:clamp(.95rem,3.6vw,1.25rem);border-radius:14px;padding:10px 8px;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px;line-height:1.7}
+.t0 .qq{background:#e3f2fd}.t1 .qq{background:#ffebee}
+.qq em{font-style:normal;font-size:.75rem;opacity:.75}
+.op{direction:rtl;display:flex;align-items:center;gap:8px;background:#fff;color:#111;border:2px solid #cfd8dc;border-radius:14px;padding:10px;font:inherit;font-weight:700;font-size:clamp(.85rem,3.2vw,1.05rem);cursor:pointer;text-align:right;min-height:52px;transition:transform .1s}
+.op:active{transform:scale(.97)}
+.op i{flex:none;width:28px;height:28px;border-radius:50%;background:#e3f2fd;color:#0277bd;font:700 .8rem sans-serif;display:grid;place-items:center}
+.t1 .op i{background:#ffebee;color:#c62828}
+.op.ok{background:#c8f7c5;border-color:#2e7d32}.op.bad{background:#ffc9c9;border-color:#c62828;animation:sk .3s}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{display:flex;gap:8px}.fb .ib{width:auto;padding:0 14px;height:42px;font-size:.95rem;font-weight:700;background:#fffe;color:#111}
+.md{position:fixed;inset:0;z-index:8;background:#000c;display:none;align-items:center;justify-content:center;padding:16px}.md.on{display:flex}
+.res{width:min(520px,100%);text-align:center}
+.res table{width:100%;border-collapse:collapse;margin:10px 0}.res td,.res th{padding:7px;border-bottom:1px solid #fff3}
+.rv{text-align:right;font-size:.85rem;max-height:30vh;overflow:auto;margin-top:8px}.rv p{padding:6px;border-bottom:1px solid #fff2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3138"/><stop offset="1" stop-color="#14181c"/></linearGradient><radialGradient id="l"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><radialGradient id="e"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#w)"/><rect y="450" width="800" height="150" fill="#101316"/>
+<g stroke="#0006" stroke-width="2"><path d="M0 120h800M0 240h800M0 360h800"/></g>
+<rect x="40" y="90" width="190" height="10" fill="#555"/><g stroke="#aaa" stroke-width="7" stroke-linecap="round"><path d="M60 60v28M90 66v22M120 55v33M150 64v24M180 58v30"/></g>
+<rect x="590" y="130" width="170" height="10" fill="#555"/><circle cx="620" cy="112" r="16" fill="#d9480f"/><rect x="660" y="95" width="30" height="35" fill="#1565c0"/><rect x="705" y="100" width="26" height="30" fill="#777"/>
+<circle cx="400" cy="40" r="170" fill="url(#l)"/><path d="M370 0h60l-12 40h-36z" fill="#444"/>
+<ellipse cx="400" cy="470" rx="300" ry="22" fill="#000a"/>
+<path d="M180 430Q185 365 250 350L320 300Q390 275 470 295L540 350Q630 355 640 430Z" fill="#e8ecef"/>
+<path d="M265 345L325 307Q390 288 440 300L440 345Z M455 300L520 345H455Z" fill="#7aa3bd"/>
+<rect x="545" y="345" width="95" height="55" fill="#1a1a1a"/><ellipse cx="595" cy="372" rx="60" ry="40" fill="url(#e)"/><rect x="570" y="355" width="40" height="30" rx="4" fill="#555"/>
+<path d="M545 350L655 255L680 272L590 372Z" fill="#cfd8dc" stroke="#90a4ae" stroke-width="3"/><path d="M600 330L648 270" stroke="#90a4ae" stroke-width="5"/>
+<circle cx="640" cy="398" r="11" fill="#ffe082"/><rect x="180" y="405" width="40" height="14" fill="#b71c1c"/>
+<g fill="#111" stroke="#999" stroke-width="3"><circle cx="270" cy="432" r="42"/><circle cx="560" cy="432" r="42"/></g><g fill="#bbb"><circle cx="270" cy="432" r="18"/><circle cx="560" cy="432" r="18"/></g>
+</svg></div>
+<button id="mt" class="ib" onclick="tgM()" aria-label="قطع و وصل صدا">🔊</button><div id="gear">⚙</div>
+
+<section id="home" class="s on">
+<div class="col" style="margin-top:7vh"><h1>آزمون چالشی</h1><div class="sub">⚙ مکانیک خودرو · نبرد تیمی ⚙</div></div>
+<div class="col" style="margin-top:5vh">
+<button class="b dis" disabled>پایه دهم<small>به‌زودی</small></button>
+<button class="b dis" disabled>پایه یازدهم<small>به‌زودی</small></button>
+<button class="b o" onclick="go('br')">پایه دوازدهم</button>
+<div class="row"><button class="b" style="width:150px" onclick="op('st')">⚙ تنظیمات</button><button class="b" style="width:150px" onclick="op('ct')">✉ ارتباط با سازنده</button></div>
+</div>
+<div class="sig"><u></u><i>CRAFTED BY</i><b>حسین امینی</b><u></u></div>
+</section>
+
+<section id="br2" class="s">
+<div class="top"><button class="ib" onclick="bk()" aria-label="بازگشت">➜</button><h2>پایه دوازدهم</h2><button class="ib" onclick="op('st')">⚙</button></div>
+<div id="br"><div class="h" id="hf" onclick="pb('f')"><svg class="ic" viewBox="0 0 220 200"><defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#eee"/><stop offset=".5" stop-color="#7d868d"/><stop offset="1" stop-color="#dfe3e6"/></linearGradient><linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ff9f1c"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs><rect x="52" y="12" width="22" height="16" rx="3" fill="#333"/><rect x="46" y="28" width="34" height="62" rx="7" fill="#f3f1e8" stroke="#aaa"/><path d="M46 44h34M46 58h34M46 72h34" stroke="#ddd" stroke-width="3"/><path d="M42 90h42l-4 10H46z" fill="url(#m)"/><rect x="44" y="100" width="38" height="24" fill="url(#m)"/><path d="M44 112h38" stroke="#555"/><rect x="52" y="124" width="22" height="32" fill="#9aa5ab"/><path d="M52 132h22M52 140h22M52 148h22" stroke="#566" stroke-width="2"/><path d="M63 156v14h16" stroke="#ccc" stroke-width="4" fill="none"/><path d="M60 176l8-12-3 9 11-6" stroke="#ffd54f" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="132" y="12" width="46" height="24" rx="5" fill="#222"/><rect x="140" y="36" width="30" height="64" rx="4" fill="url(#m)"/><rect x="136" y="60" width="38" height="10" fill="url(#o)"/><path d="M142 100h26l-6 26h-14z" fill="#666"/><path d="M149 126h12l-2 12h-8z" fill="url(#o)"/><path d="M155 146c-9 14-9 22 0 24 9-2 9-10 0-24z" fill="#ff9f1c"/><circle cx="148" cy="182" r="4" fill="#ff9f1c"/><circle cx="162" cy="184" r="3" fill="#ff9f1c"/></svg>سوخت و جرقه</div><div class="h" id="he" onclick="pb('e')"><svg class="ic" viewBox="0 0 220 200"><defs><linearGradient id="bt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b4a58"/><stop offset="1" stop-color="#151c23"/></linearGradient></defs><rect x="30" y="52" width="26" height="18" rx="3" fill="#b9c2c9"/><rect x="164" y="52" width="26" height="18" rx="3" fill="#b9c2c9"/><rect x="18" y="70" width="184" height="100" rx="10" fill="url(#bt)" stroke="#6b7c8a" stroke-width="3"/><rect x="18" y="70" width="184" height="18" rx="8" fill="#0e7490"/><path d="M60 64v-6M170 64v-6" stroke="#222" stroke-width="3"/><text x="43" y="48" font-size="26" fill="#ef4444" text-anchor="middle" font-family="Arial" font-weight="900">+</text><text x="177" y="48" font-size="30" fill="#60a5fa" text-anchor="middle" font-family="Arial" font-weight="900">−</text><path d="M118 92l-30 40h22l-8 32 38-46h-23z" fill="#ffd54f" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><path d="M36 108v50M70 108v50M150 108v50M184 108v50" stroke="#ffffff22" stroke-width="2"/><text x="110" y="184" font-size="13" fill="#9fb0bd" text-anchor="middle" font-family="Arial">12V · 66Ah</text><g transform="translate(190 20)" fill="none" stroke="#9fb0bd" stroke-width="3"><circle r="9"/><path d="M0-14v6M0 8v6M-14 0h6M8 0h6M-10-10l4 4M6 6l4 4M-10 10l4-4M6-6l4-4"/></g></svg>تعمیرات سیستم برقی</div><div id="mods"></div></div>
+</section>
+
+<section id="setup" class="s">
+<div class="top"><button class="ib" onclick="bk()">➜</button><h2 id="stt">تنظیم آزمون</h2><span style="width:46px"></span></div>
+<div class="card">
+<label>مدت آزمون</label><select id="tmin"><option value="3">۳ دقیقه</option><option value="5" selected>۵ دقیقه</option><option value="10">۱۰ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option></select>
+<label>تعداد دور (هر دور یک سؤال برای هر تیم)</label><select id="nq"><option>3</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>20</option><option>30</option><option value="all">همهٔ سؤال‌ها</option></select>
+<label>نام تیم آبی (چپ)</label><input id="tn0" value="تیم آبی"><label>نام تیم قرمز (راست)</label><input id="tn1" value="تیم قرمز">
+<details><summary>🔧 پیشرفته: نام اعضای تیم (تا ۶ نفر)</summary><label>اعضای تیم آبی</label><div id="pl0"><input placeholder="عضو 1" style="margin-top:6px"><input placeholder="عضو 2" style="margin-top:6px"><input placeholder="عضو 3" style="margin-top:6px"><input placeholder="عضو 4" style="margin-top:6px"><input placeholder="عضو 5" style="margin-top:6px"><input placeholder="عضو 6" style="margin-top:6px"></div><label>اعضای تیم قرمز</label><div id="pl1"><input placeholder="عضو 1" style="margin-top:6px"><input placeholder="عضو 2" style="margin-top:6px"><input placeholder="عضو 3" style="margin-top:6px"><input placeholder="عضو 4" style="margin-top:6px"><input placeholder="عضو 5" style="margin-top:6px"><input placeholder="عضو 6" style="margin-top:6px"></div></details>
+<div class="chk"><input type="checkbox" id="kb"><span>حالت کیبورد (لپ‌تاپ): آبی با A S D F ، قرمز با J K L ;</span></div>
+</div>
+<div class="row"><button class="b o" onclick="startQ()">🏁 شروع آزمون</button></div>
+</section>
+
+<section id="quiz" class="s"><div class="q">
+<div class="qt"><span class="bl">BLUE <b id="s0">0</b></span><span id="rd">1/5</span><span class="rd"><b id="s1">0</b> RED</span></div>
+<div id="clk">05:00</div>
+<div id="ar"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid meet"><path d="M200 5V135" stroke="#455a64" stroke-width="3" stroke-dasharray="8 6"/><g id="sc"></g></svg></div>
+<div class="pn" id="pn"></div>
+<div class="fb"><button class="ib" onclick="pause(1)">⏸ توقف</button><button class="ib" onclick="op('st')">⚙</button><button class="ib" onclick="fs()">⛶</button></div>
+</div></section>
+
+<section id="res" class="s"><div class="res card" id="rb" style="margin:auto"></div></section>
+
+<div class="md" id="st"><div class="card"><h2 style="text-align:center">⚙ تنظیمات</h2>
+<div class="chk"><input type="checkbox" id="sm" onchange="S.m=this.checked;sv();music()"><span>🎵 موسیقی پس‌زمینه</span></div>
+<label>بلندی صدا</label><input type="range" id="sv" min="0" max="1" step=".05" oninput="S.v=+this.value;sv();if(MG)MG.gain.value=S.v*.4">
+<div class="chk"><input type="checkbox" id="ss" onchange="S.s=this.checked;sv()"><span>🔧 افکت‌های صوتی</span></div>
+<div class="chk"><input type="checkbox" id="sd" onchange="S.d=this.checked;sv();dm()"><span>🖥 حالت ویندوز / تمام‌صفحه (نمایش بزرگ)</span></div>
+<div class="row"><button class="b o" onclick="cl('st')">بستن</button></div></div></div>
+<div class="md" id="ct"><div class="card" style="text-align:center"><h2>✉ ارتباط با سازنده</h2><p style="margin:10px">@amini_hosssein</p>
+<div class="col"><a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="https://instagram.com/amini_hosssein">اینستاگرام</a><a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="https://t.me/amini_hosssein">تلگرام</a><button class="b" onclick="cl('ct')">بستن</button></div></div></div>
+<div class="md" id="pz"><div class="card" style="text-align:center"><h2>⏸ آزمون متوقف شد</h2><div class="col" style="margin-top:14px"><button class="b o" onclick="pause(0)">ادامه</button><button class="b" onclick="quit()">خروج از آزمون</button></div></div></div>
+
+<script src="questions.js"></script>
+<script>
+const $=s=>document.querySelector(s),sh=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+Object.keys(QB).forEach(k=>QB[k]=QB[k].map((q,i)=>[q[0],q[1],KEY[k][i]-1,q[2]]));
+const M={f:["سوخت و جرقه","تعمیر سیستم سوخت‌رسانی بنزینی","تعمیرکار تجهیزات جانبی سوخت‌رسانی"],e:["تعمیرات سیستم برقی","تعمیر آلترناتور و استارتر","تعمیر نشان‌دهنده‌های خودرو"]};
+const NM=["اول","دوم","سوم","چهارم","پنجم"],KL=[["A","S","D","F"],["J","K","L",";"]];
+/* ---------- audio (synthesized: wrench, ratchet, anvil, engine) ---------- */
+let AC,MG,SG,mi,NB,S={m:1,s:1,v:.6,d:0};try{Object.assign(S,JSON.parse(localStorage.qz))}catch(e){}
+const sv=()=>{try{localStorage.qz=JSON.stringify(S)}catch(e){}};
+const ico=()=>{$('#mt').textContent=(S.m||S.s)?'🔊':'🔇'};
+function A0(){if(!AC){AC=new(window.AudioContext||webkitAudioContext)();const c=AC.createDynamicsCompressor();c.connect(AC.destination);MG=AC.createGain();SG=AC.createGain();MG.connect(c);SG.connect(c);SG.gain.value=1.6;MG.gain.value=S.v*.4;NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;music()}if(AC.state!='running')AC.resume()}
+function T(f,d,ty,v,t0,f2,mus){if(!AC||!(mus?S.m:S.s))return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(t0||0);o.type=ty||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(mus?MG:SG);o.start(t);o.stop(t+d+.02)}
+function N(d,fq,q,v,t0,ty,mus){if(!AC||!(mus?S.m:S.s))return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime+(t0||0);s.buffer=NB;b.type=ty||'bandpass';b.frequency.value=fq;b.Q.value=q||1;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b);b.connect(g);g.connect(mus?MG:SG);s.start(t,Math.random());s.stop(t+d+.02)}
+const metal=(f,v,t0,m)=>[1,2.76,5.4,8.93].forEach((x,i)=>T(f*x,.55/(i+1)+.08,'sine',v/(i+1),t0,0,m));
+const fx={click:()=>{N(.03,3500,3,.9);T(180,.05,'square',.25,0,60)},
+ratchet:()=>{for(let i=0;i<5;i++){N(.03,4200,4,.9,i*.04);T(2400,.02,'square',.08,i*.04)}},
+clank:()=>{metal(900,.4,0);N(.05,5000,2,.8)},
+wrench:()=>{for(let i=0;i<14;i++){N(.03,1800,2,.9,i*.035);T(95,.03,'square',.3,i*.035)}metal(1400,.25,.55)},
+ok:()=>{metal(1320,.4,0);metal(1760,.35,.12)},
+no:()=>{T(110,.5,'sawtooth',.4,0,45);N(.3,300,1,.9,0,'lowpass');metal(300,.35,.05)},
+eng:()=>{for(let i=0;i<3;i++){T(45+i*3,.25,'sawtooth',.35,i*.3,30);N(.2,200,1,.6,i*.3,'lowpass')}T(40,1.1,'sawtooth',.4,.9,120);T(41,1.1,'square',.15,.9,125);N(1,150,1,.5,.9,'lowpass')},
+tick:()=>{N(.02,3000,3,.6);T(1500,.03,'square',.1)},
+win:()=>{fx.eng();[523,659,784,1047].forEach((f,i)=>T(f,.3,'triangle',.35,1.3+i*.13));metal(1000,.45,1.8)}};
+function music(){clearInterval(mi);if(!AC||!S.m)return;let k=0;const B=[55,55,82,55,65,65,98,73],Ld=[220,0,262,0,330,0,262,196];mi=setInterval(()=>{if(!S.m)return;const s=k++%16;if(s%4==0)T(130,.18,'sine',.9,0,40,1);if(s%2==1)N(.03,7000,2,.2,0,'highpass',1);if(s==4||s==12)N(.1,1800,1,.35,0,'bandpass',1);if(s%2==0)T(B[s>>1],.22,'triangle',.5,0,0,1);if(s%2==0&&Ld[s>>1]&&k%32<16)T(Ld[s>>1],.16,'sawtooth',.07,0,0,1);if(s==14)metal(1500,.08,0,1);if(s==15&&k%48<16)for(let i=0;i<4;i++)N(.03,3500,4,.3,i*.04,'bandpass',1)},145)}
+document.addEventListener('pointerdown',e=>{A0();ico();if(e.target.closest('button,.h,a'))fx.ratchet()},{passive:true});
+/* ---------- navigation ---------- */
+let cur='home';const P={br2:'home',setup:'br2',quiz:'setup',res:'br2'};
+function go(id){id=id=='br'?'br2':id;$('#'+cur).classList.remove('on');$('#'+id).classList.add('on');cur=id;const g=$('#gear');g.classList.remove('r');void g.offsetWidth;g.classList.add('r');fx.wrench();if(id=='br2'){$('#br').className=''}}
+function bk(){if(cur=='br2'&&$('#br').className){$('#br').className='';return}go(P[cur]||'home')}
+function op(i){$('#'+i).classList.add('on');if(i=='st'){$('#sm').checked=!!S.m;$('#ss').checked=!!S.s;$('#sd').checked=!!S.d;$('#sv').value=S.v}}
+function cl(i){$('#'+i).classList.remove('on')}
+function pb(k){const b=$('#br');if(b.className)return;b.className=k;fx.eng();$('#mods').innerHTML=[0,1,2,3,4].map(i=>`<button class="b ${i<2?'o':'dis'}" onclick="ms('${k}',${i})">پودمان ${NM[i]}<small>${i<2?M[k][i+1]:'به‌زودی'}</small></button>`).join('')}
+let mod='';
+function ms(k,i){mod=k+(i+1);$('#stt').textContent=M[k][0]+' · پودمان '+NM[i];go('setup')}
+function dm(){document.body.classList.toggle('D',!!S.d);if(S.d&&!document.fullscreenElement)fs(1);if(!S.d&&document.fullscreenElement)document.exitFullscreen()}
+function fs(on){try{document.fullscreenElement&&!on?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+function tgM(){const on=S.m||S.s;S.m=S.s=on?0:1;sv();music();ico()}
+/* ---------- tug of war scene ---------- */
+const man=(x,c,w,f)=>`<g transform="translate(${x} 0) scale(${f} 1)"><path d="M-8 100l-12 30M8 100l12 30" stroke="#222" stroke-width="10" stroke-linecap="round"/><ellipse cx="0" cy="76" rx="${w}" ry="30" fill="${c}"/><path d="M${w-6} 66L${w+34} 68" stroke="#f1c9a0" stroke-width="8" stroke-linecap="round"/><circle cx="4" cy="38" r="14" fill="#f1c9a0"/><path d="M-10 34h28v-5a14 11 0 0 0-28 0z" fill="#222"/><path d="M-4 44q8-5 17 0q-8 5-17 0M-4 44q-5 4-7 8M13 44q5 4 7 8" stroke="#222" stroke-width="3" fill="#222"/></g>`;
+$('#sc').innerHTML=man(95,'#1976d2',34,1)+man(30,'#1976d2',15,1)+man(305,'#d32f2f',34,-1)+man(370,'#d32f2f',15,-1)+`<path d="M60 68H340" stroke="#90a4ae" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="68" r="9" fill="none" stroke="#78909c" stroke-width="5"/><circle cx="342" cy="68" r="9" fill="none" stroke="#78909c" stroke-width="5"/><path d="M200 68v-16l14 5-14 5" fill="#e53935"/>`;
+/* ---------- quiz ---------- */
+let L=[],O=[],Aa=[],r=0,n=5,tm=0,iv,pz=0,tN=[],pl=[[],[]],sc=[0,0],wr=[0,0],pw={},rv=[],kb=0,lock=0;
+function startQ(){n=$('#nq').value=='all'?Math.floor(QB[mod].length/2):+$('#nq').value;tm=$('#tmin').value*60;kb=$('#kb').checked;tN=[$('#tn0').value||'تیم آبی',$('#tn1').value||'تیم قرمز'];pl=[0,1].map(t=>[...document.querySelectorAll('#pl'+t+' input')].map(i=>i.value.trim()).filter(Boolean));
+L=[];while(L.length<n*2)L=L.concat(sh(QB[mod]));sc=[0,0];wr=[0,0];pw={};rv=[];r=0;pz=0;
+$('#s0').textContent=$('#s1').textContent=0;$('#sc').style.transform='';clk();go('quiz');fx.eng();if(S.d)dm();rnd();clearInterval(iv);iv=setInterval(()=>{if(pz)return;tm--;clk();if(tm<=5&&tm>0)fx.tick();if(tm<=0)end()},1000)}
+function clk(){$('#clk').textContent=String(tm/60|0).padStart(2,'0')+':'+String(tm%60).padStart(2,'0')}
+function rnd(){if(r>=n)return end();Aa=[null,null];let h='';for(let i=0;i<2;i++){const q=L[r*2+i];O[i]=sh(q[1].map((t,j)=>[t,j==q[2]]));const p=pl[i].length?pl[i][r%pl[i].length]:'';h+=`<div class="pa t${i}"><div class="qq">${q[0]}${q[3]?`<img src="img/${q[3]}.jpg" alt="" style="max-height:120px;max-width:100%;object-fit:contain;align-self:center;border-radius:8px;background:#fff">`:''}<em>${tN[i]}${p?' · 🔧 '+p:''}</em></div>`+O[i].map((o,k)=>`<button class="op" id="o${i}${k}" onclick="pk(${i},${k})"><i>${kb?KL[i][k]:'ABCD'[k]}</i><span>${o[0]}</span></button>`).join('')+'</div>'}$('#pn').innerHTML=h;$('#rd').textContent=(r+1)+'/'+n}
+function pk(i,k){if(Aa[i]!=null||pz||cur!='quiz')return;Aa[i]=k;const ok=O[i][k][1];$('#o'+i+k).classList.add(ok?'ok':'bad');
+if(ok){sc[i]++;fx.ok()}else{wr[i]++;fx.no();const c=O[i].findIndex(o=>o[1]);$('#o'+i+c).classList.add('ok');const p=pl[i].length?pl[i][r%pl[i].length]:'';if(p)pw[i+'|'+p]=(pw[i+'|'+p]||0)+1;rv.push({t:i,p,q:L[r*2+i][0],a:O[i][c][0]})}
+$('#s'+i).textContent=sc[i];$('#sc').style.transform=`translateX(${-Math.max(-3,Math.min(3,sc[0]-sc[1]))*28}px)`;
+if(Aa[0]!=null&&Aa[1]!=null)setTimeout(()=>{r++;rnd()},1100)}
+function pause(v){pz=v;v?op('pz'):cl('pz')}
+function quit(){clearInterval(iv);cl('pz');pz=0;go('setup')}
+function end(){clearInterval(iv);fx.win();const w=sc[0]==sc[1]?'مساوی! 🤝':'🏆 برنده: '+tN[sc[0]>sc[1]?0:1];
+let pr='';Object.keys(pw).forEach(k=>{const[t,p]=k.split('|');pr+=`<tr><td>${p} (${tN[t]})</td><td>${pw[k]}</td></tr>`});
+const worst=Object.keys(pw).sort((a,b)=>pw[b]-pw[a])[0];
+$('#rb').innerHTML=`<h2>${w}</h2><table><tr><th></th><th>${tN[0]}</th><th>${tN[1]}</th></tr><tr><td>پاسخ درست</td><td>${sc[0]}</td><td>${sc[1]}</td></tr><tr><td>پاسخ غلط</td><td>${wr[0]}</td><td>${wr[1]}</td></tr></table>`+(pr?`<h3>🔧 غلط‌های هر نفر</h3><table>${pr}</table><p>بیشترین غلط: <b>${worst.split('|')[1]}</b> (${pw[worst]})</p>`:'')+`<details><summary>مرور سؤال‌های غلط (${rv.length})</summary><div class="rv">${rv.map(x=>`<p>${x.q}<br><b style="color:#7be07b">✔ ${x.a}</b> <small>— ${tN[x.t]}${x.p?' · '+x.p:''}</small></p>`).join('')||'<p>همه درست بود! 👏</p>'}</div></details><div class="col" style="margin-top:12px"><button class="b o" onclick="startQ()">🔁 دوباره</button><button class="b" onclick="go('setup')">تنظیمات آزمون</button><button class="b" onclick="go('home')">🏠 صفحه اصلی</button></div>`;go('res')}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){['st','ct'].forEach(cl);if(cur=='quiz')pause(1);return}
+if(cur!='quiz'||!kb||pz)return;const m={KeyA:[0,0],KeyS:[0,1],KeyD:[0,2],KeyF:[0,3],KeyJ:[1,0],KeyK:[1,1],KeyL:[1,2],Semicolon:[1,3]}[e.code];if(m)pk(m[0],m[1])});
+dm();
+</script>
+</body>
+</html>
